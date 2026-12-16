@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { IoMenu, IoClose } from "react-icons/io5";
 import Navbar from "./Navbar";
 import { SOLUTIONS } from "../../pages/solutions/solutionsData";
-import { NAV_PRODUCTS } from "../../pages/products/productsData";
+import { NAV_PRODUCTS, NEXUS_URL } from "../../pages/products/productsData";
 
 const ChevronDown = ({ open }: { open: boolean }) => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
@@ -56,7 +56,7 @@ const Header = () => {
 
   const navItems = [
     { to: "/how-it-works", label: "How it works" },
-    { to: "/capps",        label: "Application Showcase" },
+    { to: NEXUS_URL, label: "Try Nexus", external: true },
   ];
 
   return (
@@ -218,6 +218,8 @@ const Header = () => {
               <Link
                 key={item.to}
                 to={item.to}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
                 onClick={close}
                 className="flex items-center justify-between py-5 border-b border-black/8"
                 style={{ fontFamily: "'Maison Neue', sans-serif", fontSize: "20px", color: "#141210", textDecoration: "none", fontWeight: 400 }}

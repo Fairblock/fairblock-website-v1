@@ -1,3 +1,4 @@
+import { NEXUS_URL } from "../products/productsData";
 import { useEffect, useState } from "react";
 import HeroNetworkAnimation from "./HeroNetworkAnimation";
 
@@ -46,8 +47,8 @@ export default function Section1() {
 
           {/* CTAs */}
           <div className="flex gap-3 flex-wrap mt-8" style={fade(520)}>
-            <a href="/capps" className="btn-ink">
-              Application Showcase
+            <a href={NEXUS_URL} target="_blank" rel="noopener noreferrer" className="btn-ink">
+              Try Nexus
             </a>
             <a href="https://docs.fairblock.network/ct/guides/build/building-with-sdk"
               target="_blank" rel="noopener noreferrer"

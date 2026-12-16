@@ -132,7 +132,10 @@ export type NavProduct =
   | { id: string; title: string; internal: false; href: string; comingSoon?: false }
   | { id: string; title: string; internal: false; comingSoon: true };
 
+export const NEXUS_URL = "https://nexus.fairblock.network/";
+
 export const NAV_PRODUCTS: NavProduct[] = [
+  { id: "nexus",           title: "Nexus",                       internal: false, href: NEXUS_URL },
   { id: "stabletrust-pay", title: "Stabletrust Pay",             internal: false, href: "https://stabletrust.io/" },
   { id: "stabletrust-pro", title: "Stabletrust Pro",             internal: false, href: "https://pro.stabletrust.io/" },
   { id: "stabletrust-sdk", title: "Stabletrust SDK",              internal: true,  to: "/products/stabletrust-sdk" },
