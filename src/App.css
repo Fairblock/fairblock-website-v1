@@ -147,57 +147,35 @@
 
 
 .network-diagram {
-  font: 30px 'Maison Neue', sans-serif;
+  font: 34px "Test Tiempos Headline", Georgia, serif;
   text-anchor: middle;
-  fill: #14202c;
+  fill: #152431;
 }
 .network-name {
-  font: 19px monospace;
-  letter-spacing: 1.6px;
+  font: 18px "Maison Neue", Arial, sans-serif;
+  letter-spacing: 2.6px;
   text-transform: uppercase;
-  fill: #465d71;
+  fill: #495f70;
 }
-
 @media (max-width: 540px) {
-  .network-diagram { font-size: 30px; }
-  .network-name { font-size: 23px; letter-spacing: 1px; }
+  .network-name { font-size: 24px; letter-spacing: 1.4px; }
 }
 
 .network-packet { opacity: 0; }
-.network-pulse { opacity: 0; }
-
 @media (prefers-reduced-motion: no-preference) {
-  .network-silk { transform-origin: 450px 173px; animation: network-weave 8s ease-in-out infinite alternate; }
-  .network-packet { animation: network-transfer 6s linear infinite; }
-  .network-head { animation-name: network-trace; }
-  .network-code { transform-box: fill-box; transform-origin: center; animation: network-mask 3s ease-in-out infinite; }
-  .network-pulse { animation: network-echo 3s -1.18s ease-out infinite; }
-  .network-orbit { animation: network-turn 36s linear infinite; }
+  .network-packet { animation: network-transfer 10s linear infinite; }
+  .network-code { animation: network-mask 10s ease-in-out infinite; }
 }
 
-@keyframes network-weave {
-  from { transform: scaleY(.9); }
-  to { transform: scaleY(1.1); }
+@keyframes network-transfer {
+  0% { stroke-dashoffset: 14px; opacity: 0; }
+  10%, 80% { opacity: 1; }
+  92%, 100% { stroke-dashoffset: -100px; opacity: 0; }
 }
 @keyframes network-mask {
-  0%, 40%, 100% { transform: scale(.82); opacity: .58; }
-  70% { transform: scale(1.2); opacity: 1; }
+  0%, 74%, 100% { opacity: 1; }
+  84% { opacity: .42; }
 }
-@keyframes network-transfer {
-  0% { stroke-dashoffset: 12px; opacity: 0; }
-  6%, 88% { opacity: 1; }
-  94%, 100% { stroke-dashoffset: -100px; opacity: 0; }
-}
-@keyframes network-trace {
-  0% { stroke-dashoffset: 0px; opacity: 0; }
-  6%, 78% { opacity: 1; }
-  84%, 100% { stroke-dashoffset: -100px; opacity: 0; }
-}
-@keyframes network-echo {
-  0% { transform: scale(1); opacity: .85; }
-  40%, 100% { transform: scale(1.9); opacity: 0; }
-}
-@keyframes network-turn { to { transform: rotate(360deg); } }
 
 @keyframes skeleton-shimmer {
   0%   { background-position: -600px 0; }
