@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState, useRef, type Dispatch, type SetStateAction } from "react";
 import { SOLUTIONS } from "../../pages/solutions/solutionsData";
-import { NAV_PRODUCTS } from "../../pages/products/productsData";
+import { NAV_PRODUCTS, NEXUS_URL } from "../../pages/products/productsData";
 
 export type NavbarProps = {
   isMobileNav: boolean;
@@ -211,13 +211,15 @@ const Navbar = ({ isMobileNav, setMenuOpen }: NavbarProps) => {
       >
         How it works
       </Link>
-      <Link
-        className={linkClass("/capps")}
+      <a
+        href={NEXUS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClass("")}
         onClick={isMobileNav ? () => setMenuOpen(false) : undefined}
-        to="capps"
       >
-        Application Showcase
-      </Link>
+        Try Nexus
+      </a>
       <a
         href="https://docs.fairblock.network/"
         target="_blank"

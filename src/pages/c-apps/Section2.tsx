@@ -1,3 +1,4 @@
+import { NEXUS_URL } from "../products/productsData";
 // icons
 import { PiArrowUpRightBold } from "react-icons/pi";
 
@@ -165,15 +166,27 @@ const Section2 = () => {
       <div className="absolute top-[5%] -left-32 h-96 w-96 rounded-full bg-primary-blue/20 blur-3xl" aria-hidden="true" />
       <div className="absolute top-[38%] -right-40 h-[30rem] w-[30rem] rounded-full bg-cyan-200/30 blur-3xl" aria-hidden="true" />
       <div className="absolute bottom-[4%] left-[18%] h-80 w-80 rounded-full bg-sky-200/25 blur-3xl" aria-hidden="true" />
-      <div className="relative mx-auto mb-5 flex max-w-7xl justify-center sm:mb-6">
-        <div className="flex items-center gap-2 rounded-full border border-white/90 bg-white/55 px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-neutral-500 shadow-[0_8px_28px_rgba(55,159,218,0.08)] backdrop-blur-xl sm:text-sm">
-          <span>Scroll down</span>
-          <span className="flex h-8 w-8 animate-bounce items-center justify-center rounded-full border border-primary-blue/30 bg-primary-blue/10 text-primary-blue" aria-hidden="true">
-            ↓
-          </span>
-        </div>
-      </div>
       <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 mx-auto max-w-7xl">
+        <article className="col-span-full grid items-center overflow-hidden rounded-2xl border border-white/80 bg-white/80 shadow-[0_12px_40px_rgba(0,13,20,0.07)] lg:grid-cols-2">
+          <div className="p-6 sm:p-9 xl:p-12">
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-sky-800">Flagship application</p>
+            <h2 className="font-heading text-4xl sm:text-5xl">Nexus</h2>
+            <p className="mt-4 text-lg font-medium">Your Confidential Home.</p>
+            <p className="mt-2 max-w-xl text-pretty leading-relaxed text-neutral-600">
+              Fairblock's Nexus brings the power of confidential finance and AI into a single,
+              seamless experience. Send, request, earn, swap, bridge, and soon, interact with AI.
+              All with confidentiality built in.
+            </p>
+            <a href={NEXUS_URL} target="_blank" rel="noopener noreferrer" className="btn-ink mt-6">
+              Try Nexus <PiArrowUpRightBold className="ml-2" aria-hidden="true" />
+            </a>
+          </div>
+          <a href={NEXUS_URL} target="_blank" rel="noopener noreferrer" aria-label="Open Nexus"
+            className="group block self-stretch overflow-hidden bg-sky-100/60 px-5 pt-5 sm:px-8 sm:pt-8 lg:flex lg:items-center lg:pb-8">
+            <img src="/c-apps/demos/nexus.webp" width="1100" height="690" alt="Nexus home dashboard"
+              className="w-full rounded-t-xl shadow-lg ring-1 ring-black/5 motion-safe:transition-transform motion-safe:group-hover:scale-[1.02] lg:rounded-xl" />
+          </a>
+        </article>
         {C_APPS_LIST.map((cApp) => {
           return (
             <Card
