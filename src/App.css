@@ -131,10 +131,6 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes heroBeamDash {
-  to { stroke-dashoffset: -1900; }
-}
-
 @keyframes heroBlink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.25; }
@@ -149,53 +145,49 @@
   animation: heroBlink 1.6s ease-in-out infinite;
 }
 
-.hero-beam-p1 {
-  stroke-dasharray: 90 1800;
-  stroke-dashoffset: 0;
-  animation: heroBeamDash 5s linear infinite;
+
+.network-diagram {
+  font: 26px 'Maison Neue', sans-serif;
+  text-anchor: middle;
+  fill: #14202c;
 }
-.hero-beam-p2 {
-  stroke-dasharray: 75 1820;
-  stroke-dashoffset: -400;
-  animation: heroBeamDash 6.5s linear infinite;
-  animation-delay: -1.2s;
-}
-.hero-beam-p3 {
-  stroke-dasharray: 60 1840;
-  stroke-dashoffset: -800;
-  animation: heroBeamDash 7s linear infinite;
-  animation-delay: -3s;
-}
-.hero-beam-p4 {
-  stroke-dasharray: 80 1810;
-  stroke-dashoffset: -200;
-  animation: heroBeamDash 5.5s linear infinite;
-  animation-delay: -0.7s;
-}
-.hero-beam-p5 {
-  stroke-dasharray: 70 1830;
-  stroke-dashoffset: -600;
-  animation: heroBeamDash 6s linear infinite;
-  animation-delay: -2.2s;
+.network-name {
+  font: 20px monospace;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  fill: #465d71;
 }
 
-@keyframes cusdHeartbeat {
-  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 1px rgba(41, 189, 247, 0.12)); }
-  18% { transform: scale(1.08); filter: drop-shadow(0 0 5px rgba(41, 189, 247, 0.34)); }
-  36% { transform: scale(1.015); filter: drop-shadow(0 0 2px rgba(41, 189, 247, 0.18)); }
-  54% { transform: scale(1.055); filter: drop-shadow(0 0 4px rgba(41, 189, 247, 0.28)); }
-  74% { transform: scale(1); filter: drop-shadow(0 0 1px rgba(41, 189, 247, 0.12)); }
+@media (max-width: 540px) {
+  .network-diagram { font-size: 30px; }
+  .network-name { font-size: 26px; letter-spacing: 1px; }
 }
 
-.cusd-heartbeat {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: cusdHeartbeat 2.4s ease-in-out infinite;
+.network-packet { opacity: 0; }
+.network-pulse { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .network-packet { animation: network-transfer 6s linear infinite; }
+  .network-head { animation: inherit; --lead: 9; }
+  .network-code { transform-box: fill-box; transform-origin: center; animation: network-mask 3s ease-in-out infinite; }
+  .network-pulse { animation: network-echo 3s -1.18s ease-out infinite; }
+  .network-orbit { animation: network-turn 36s linear infinite; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cusd-heartbeat { animation: none; }
+@keyframes network-mask {
+  0%, 40%, 100% { transform: scaleY(.36); }
+  70% { transform: scaleY(1.1); }
 }
+@keyframes network-transfer {
+  0% { stroke-dashoffset: calc(9 - var(--lead, 0)); opacity: 0; }
+  6%, 88% { opacity: 1; }
+  94%, 100% { stroke-dashoffset: calc(-100 - var(--lead, 0)); opacity: 0; }
+}
+@keyframes network-echo {
+  0% { transform: scale(1); opacity: .85; }
+  40%, 100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes network-turn { to { transform: rotate(360deg); } }
 
 @keyframes skeleton-shimmer {
   0%   { background-position: -600px 0; }
