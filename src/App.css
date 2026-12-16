@@ -147,12 +147,12 @@
 
 
 .network-diagram {
-  font: 26px 'Maison Neue', sans-serif;
+  font: 30px 'Maison Neue', sans-serif;
   text-anchor: middle;
   fill: #14202c;
 }
 .network-name {
-  font: 20px monospace;
+  font: 19px monospace;
   letter-spacing: 1.6px;
   text-transform: uppercase;
   fill: #465d71;
@@ -160,28 +160,38 @@
 
 @media (max-width: 540px) {
   .network-diagram { font-size: 30px; }
-  .network-name { font-size: 26px; letter-spacing: 1px; }
+  .network-name { font-size: 23px; letter-spacing: 1px; }
 }
 
 .network-packet { opacity: 0; }
 .network-pulse { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .network-silk { transform-origin: 450px 173px; animation: network-weave 8s ease-in-out infinite alternate; }
   .network-packet { animation: network-transfer 6s linear infinite; }
-  .network-head { animation: inherit; --lead: 9; }
+  .network-head { animation-name: network-trace; }
   .network-code { transform-box: fill-box; transform-origin: center; animation: network-mask 3s ease-in-out infinite; }
   .network-pulse { animation: network-echo 3s -1.18s ease-out infinite; }
   .network-orbit { animation: network-turn 36s linear infinite; }
 }
 
+@keyframes network-weave {
+  from { transform: scaleY(.9); }
+  to { transform: scaleY(1.1); }
+}
 @keyframes network-mask {
-  0%, 40%, 100% { transform: scaleY(.36); }
-  70% { transform: scaleY(1.1); }
+  0%, 40%, 100% { transform: scale(.82); opacity: .58; }
+  70% { transform: scale(1.2); opacity: 1; }
 }
 @keyframes network-transfer {
-  0% { stroke-dashoffset: calc(9 - var(--lead, 0)); opacity: 0; }
+  0% { stroke-dashoffset: 12px; opacity: 0; }
   6%, 88% { opacity: 1; }
-  94%, 100% { stroke-dashoffset: calc(-100 - var(--lead, 0)); opacity: 0; }
+  94%, 100% { stroke-dashoffset: -100px; opacity: 0; }
+}
+@keyframes network-trace {
+  0% { stroke-dashoffset: 0px; opacity: 0; }
+  6%, 78% { opacity: 1; }
+  84%, 100% { stroke-dashoffset: -100px; opacity: 0; }
 }
 @keyframes network-echo {
   0% { transform: scale(1); opacity: .85; }
