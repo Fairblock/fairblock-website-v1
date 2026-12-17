@@ -147,7 +147,7 @@
 
 
 .network-diagram {
-  font: 34px "Test Tiempos Headline", Georgia, serif;
+  font: 31px "Test Tiempos Headline", Georgia, serif;
   text-anchor: middle;
   fill: #152431;
 }
@@ -158,16 +158,21 @@
   fill: #495f70;
 }
 @media (max-width: 540px) {
-  .network-name { font-size: 24px; letter-spacing: 1.4px; }
+  .network-name { font-size: 23px; letter-spacing: 1.2px; }
 }
 
 .network-code { font: 28px Menlo, Consolas, monospace; fill: #305a77; }
 .network-packet { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
+  .network-fold { animation: network-fold 18s ease-in-out infinite; }
   .network-packet { animation: network-transfer 10s linear infinite; }
   .network-code { animation: network-mask 10s ease-in-out infinite; }
 }
 
+@keyframes network-fold {
+  0%, 100% { transform: rotate(-18deg) scaleX(.84); }
+  50% { transform: rotate(18deg) scaleX(1.07); }
+}
 @keyframes network-transfer {
   0% { stroke-dashoffset: 14px; opacity: 0; }
   10%, 80% { opacity: 1; }
