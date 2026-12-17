@@ -1,8 +1,7 @@
-import { PiLockKey } from "react-icons/pi";
-
+// Short hex excerpts from sample ciphertext for the illustration.
 const examples = [
-  { label: "Transfer", value: "$12,450.00", y: 183, delay: -1 },
-  { label: "AI prompt", value: "Review my NDA", y: 467, delay: -6 },
+  { label: "Transfer", value: "$12,450.00", ciphertext: "b8c101…fe1c60", y: 183, delay: -1 },
+  { label: "AI prompt", value: "Review my NDA", ciphertext: "0d7db9…960c9a", y: 467, delay: -6 },
 ];
 
 // Both streams pass through the same seal, reflected about its horizontal axis.
@@ -13,7 +12,7 @@ function strand(t: number) {
   return `M150 183 C${x} ${y} 290 ${waist} 450 325 C610 ${waist} ${900 - x} ${y} 750 183`;
 }
 
-function Stream({ label, value, y, delay }: typeof examples[number]) {
+function Stream({ label, value, ciphertext, y, delay }: typeof examples[number]) {
   const textY = y < 325 ? y - 99 : y + 57;
   return (
     <g>
@@ -37,11 +36,9 @@ function Stream({ label, value, y, delay }: typeof examples[number]) {
       </g>
       <g transform={`translate(750 ${textY})`}>
         <text className="network-name">Encrypted</text>
-        <PiLockKey x="-101" y="20" width="30" height="30" color="#274c67" />
-        {Array.from({ length: 10 }, (_, i) => (
-          <circle key={i} cx={i * 17 - 53} cy="36" r="4.5" fill="#406a88" className="network-code"
-            style={{ animationDelay: `${delay + i * 0.06}s` }} />
-        ))}
+        <text y="47" className="network-code" style={{ animationDelay: `${delay}s` }}>
+          {ciphertext}
+        </text>
       </g>
     </g>
   );

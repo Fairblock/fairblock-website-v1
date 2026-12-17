@@ -161,6 +161,7 @@
   .network-name { font-size: 24px; letter-spacing: 1.4px; }
 }
 
+.network-code { font: 28px Menlo, Consolas, monospace; fill: #305a77; }
 .network-packet { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .network-packet { animation: network-transfer 10s linear infinite; }
@@ -174,7 +175,7 @@
 }
 @keyframes network-mask {
   0%, 74%, 100% { opacity: 1; }
-  84% { opacity: .42; }
+  84% { opacity: .74; }
 }
 
 @keyframes skeleton-shimmer {
