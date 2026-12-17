@@ -147,18 +147,17 @@
 
 
 .network-diagram {
+  color: var(--color-primary-blue, #58bdf6);
   font: 31px "Test Tiempos Headline", Georgia, serif;
   text-anchor: middle;
   fill: #152431;
 }
 .network-name {
-  font: 18px "Maison Neue", Arial, sans-serif;
-  letter-spacing: 2.6px;
-  text-transform: uppercase;
+  font: 22px "Maison Neue", Arial, sans-serif;
   fill: #495f70;
 }
 @media (max-width: 540px) {
-  .network-name { font-size: 23px; letter-spacing: 1.2px; }
+  .network-name { font-size: 26px; }
 }
 
 .network-code { font: 28px Menlo, Consolas, monospace; fill: #305a77; }
