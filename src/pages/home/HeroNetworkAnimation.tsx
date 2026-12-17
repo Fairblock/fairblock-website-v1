@@ -18,10 +18,10 @@ function Stream({ label, value, ciphertext, y, delay }: typeof examples[number])
     <g>
       <g transform={y < 325 ? undefined : "translate(0 650) scale(1 -1)"} fill="none">
         {Array.from({ length: 17 }, (_, i) => (
-          <path key={i} d={strand((i - 8) / 8)} stroke="currentColor" strokeOpacity=".39" strokeWidth=".95" />
+          <path key={i} d={strand((i - 8) / 8)} stroke="currentColor" strokeOpacity=".28" strokeWidth=".85" />
         ))}
         <path d={strand(0)} pathLength="100" className="network-packet"
-          stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="14 110"
+          stroke="currentColor" strokeWidth="1.65" strokeOpacity=".62" strokeLinecap="round" strokeDasharray="14 110"
           style={{ animationDelay: `${delay}s` }} />
         {[173, 727].map(x => (
           <g key={x} transform={`translate(${x} 183)`}>
