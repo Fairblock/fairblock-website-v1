@@ -131,10 +131,6 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes heroBeamDash {
-  to { stroke-dashoffset: -1900; }
-}
-
 @keyframes heroBlink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.25; }
@@ -149,52 +145,51 @@
   animation: heroBlink 1.6s ease-in-out infinite;
 }
 
-.hero-beam-p1 {
-  stroke-dasharray: 90 1800;
-  stroke-dashoffset: 0;
-  animation: heroBeamDash 5s linear infinite;
+
+.network-diagram {
+  color: var(--color-primary-blue, #58bdf6);
+  font: 31px "Test Tiempos Headline", Georgia, serif;
+  text-anchor: middle;
+  fill: #152431;
 }
-.hero-beam-p2 {
-  stroke-dasharray: 75 1820;
-  stroke-dashoffset: -400;
-  animation: heroBeamDash 6.5s linear infinite;
-  animation-delay: -1.2s;
+.network-name {
+  font: 22px "Maison Neue", Arial, sans-serif;
+  fill: #495f70;
 }
-.hero-beam-p3 {
-  stroke-dasharray: 60 1840;
-  stroke-dashoffset: -800;
-  animation: heroBeamDash 7s linear infinite;
-  animation-delay: -3s;
-}
-.hero-beam-p4 {
-  stroke-dasharray: 80 1810;
-  stroke-dashoffset: -200;
-  animation: heroBeamDash 5.5s linear infinite;
-  animation-delay: -0.7s;
-}
-.hero-beam-p5 {
-  stroke-dasharray: 70 1830;
-  stroke-dashoffset: -600;
-  animation: heroBeamDash 6s linear infinite;
-  animation-delay: -2.2s;
+@media (max-width: 540px) {
+  .network-name { font-size: 26px; }
 }
 
-@keyframes cusdHeartbeat {
-  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 1px rgba(41, 189, 247, 0.12)); }
-  18% { transform: scale(1.08); filter: drop-shadow(0 0 5px rgba(41, 189, 247, 0.34)); }
-  36% { transform: scale(1.015); filter: drop-shadow(0 0 2px rgba(41, 189, 247, 0.18)); }
-  54% { transform: scale(1.055); filter: drop-shadow(0 0 4px rgba(41, 189, 247, 0.28)); }
-  74% { transform: scale(1); filter: drop-shadow(0 0 1px rgba(41, 189, 247, 0.12)); }
+.network-code { font: 28px Menlo, Consolas, monospace; fill: #305a77; }
+.network-packet { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Offset the stretch from the turn so the contours keep moving at each reversal. */
+  .network-fold {
+    animation-name: network-turn, network-stretch;
+    animation-duration: 18s;
+    animation-timing-function: cubic-bezier(.37, 0, .63, 1);
+    animation-iteration-count: infinite;
+  }
+  .network-packet { animation: network-transfer 10s linear infinite; }
+  .network-code { animation: network-mask 10s ease-in-out infinite; }
 }
 
-.cusd-heartbeat {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: cusdHeartbeat 2.4s ease-in-out infinite;
+@keyframes network-turn {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .cusd-heartbeat { animation: none; }
+@keyframes network-stretch {
+  0%, 100% { scale: .85 1.035; }
+  50% { scale: 1.07 .975; }
+}
+@keyframes network-transfer {
+  0% { stroke-dashoffset: 14px; opacity: 0; }
+  10%, 80% { opacity: 1; }
+  92%, 100% { stroke-dashoffset: -100px; opacity: 0; }
+}
+@keyframes network-mask {
+  0%, 74%, 100% { opacity: 1; }
+  84% { opacity: .74; }
 }
 
 @keyframes skeleton-shimmer {

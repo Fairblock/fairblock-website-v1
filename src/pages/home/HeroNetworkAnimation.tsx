@@ -1,104 +1,78 @@
-const STATIC_PATHS = [
-  "M70 125 Q 450 125 450 320 Q 450 514 830 514",
-  "M70 520 Q 250 520 450 364 Q 650 202 830 202",
-  "M70 325 H 830",
-  "M450 30 V 630",
-  "M170 30 Q 170 325 450 325 Q 730 325 730 630",
+// Short hex excerpts from sample ciphertext for the illustration.
+const examples = [
+  { label: "Onchain Finance", value: "Stablecoin transfer", ciphertext: "d80c349625d5f2", y: 183, delay: -1 },
+  { label: "AI Inference", value: "Review my financials", ciphertext: "af14440a408416", y: 467, delay: -6 },
 ];
 
-const BEAM_CLASSES = [
-  "hero-beam-p1",
-  "hero-beam-p2",
-  "hero-beam-p3",
-  "hero-beam-p4",
-  "hero-beam-p5",
-];
+// Both streams pass through the same loop, reflected about its horizontal axis.
+function strand(t: number) {
+  const x = 322 + 28 * t;
+  const y = 183 + 54 * t;
+  const waist = 325 - 95 * t;
+  return `M173 183 C${x} ${y} 290 ${waist} 450 325 C610 ${waist} ${900 - x} ${y} 727 183`;
+}
 
-const HeroNetworkAnimation = () => (
-  <svg
-    viewBox="0 0 900 650"
-    className="w-full h-auto block"
-    xmlns="http://www.w3.org/2000/svg"
-    preserveAspectRatio="xMidYMid meet"
-  >
-    {/* Static connection paths */}
-    <g fill="none" stroke="#C8CEDB" strokeWidth="1.2">
-      {STATIC_PATHS.map((d, i) => <path key={i} d={d} />)}
-    </g>
-
-    {/* Animated beams */}
-    <g fill="none" stroke="#58BDF6" strokeWidth="2" strokeLinecap="round">
-      {STATIC_PATHS.map((d, i) => (
-        <path key={i} className={BEAM_CLASSES[i]} d={d} />
-      ))}
-    </g>
-
-    {/* Peripheral nodes */}
-    <circle cx="70"  cy="125" r="4.5" fill="#141210" />
-    <circle cx="70"  cy="325" r="4.5" fill="#141210" />
-    <circle cx="70"  cy="520" r="4.5" fill="#141210" />
-    <circle cx="170" cy="30"  r="4.5" fill="#141210" />
-    <circle cx="450" cy="30"  r="4.5" fill="#141210" />
-    <circle cx="450" cy="630" r="4.5" fill="#141210" />
-    <circle cx="830" cy="202" r="4.5" fill="#141210" />
-    <circle cx="830" cy="514" r="4.5" fill="#141210" />
-    <circle cx="730" cy="630" r="4.5" fill="#141210" />
-
-    {/* Center node — CUSD star mark */}
-    <g transform="translate(450 325)">
-      <g className="cusd-heartbeat">
-        <circle r="22" fill="white" fillOpacity="0.88" />
-        <g stroke="#29BDF7" strokeWidth="4.5" strokeLinecap="round">
-          <path d="M0 -7 V-18" />
-          <path d="M0 7 V18" />
-          <path d="M7 0 H18" />
-          <path d="M-7 0 H-18" />
-          <path d="M5 -5 L13 -13" />
-          <path d="M-5 5 L-13 13" />
-          <path d="M5 5 L13 13" />
-          <path d="M-5 -5 L-13 -13" />
-        </g>
-        <circle r="5.5" fill="#BEEFFF" />
-        <circle r="2.5" fill="white" />
+function Stream({ label, value, ciphertext, y, delay }: typeof examples[number]) {
+  const textY = y < 325 ? y - 99 : y + 57;
+  return (
+    <g>
+      <g transform={y < 325 ? undefined : "translate(0 650) scale(1 -1)"} fill="none">
+        {Array.from({ length: 17 }, (_, i) => (
+          <path key={i} d={strand((i - 8) / 8)} stroke="currentColor" strokeOpacity=".28" strokeWidth=".85" />
+        ))}
+        <path d={strand(0)} pathLength="100" className="network-packet"
+          stroke="currentColor" strokeWidth="1.65" strokeOpacity=".62" strokeLinecap="round" strokeDasharray="14 110"
+          style={{ animationDelay: `${delay}s` }} />
+        {[173, 727].map(x => (
+          <g key={x} transform={`translate(${x} 183)`}>
+            <circle r="10" fill="white" stroke="currentColor" strokeOpacity=".55" />
+            <circle r="5" fill={x === 173 ? "#172737" : "currentColor"} />
+          </g>
+        ))}
+      </g>
+      <g transform={`translate(173 ${textY})`}>
+        <text className="network-name">{label}</text>
+        <text y="47">{value}</text>
+      </g>
+      <g transform={`translate(727 ${textY})`}>
+        <text className="network-name">Encrypted</text>
+        <text y="47" className="network-code" style={{ animationDelay: `${delay}s` }}>
+          {ciphertext}
+        </text>
       </g>
     </g>
+  );
+}
 
-    {/* Node labels */}
-    <g fontFamily="'JetBrains Mono', monospace" fontSize="10" fill="#8892A4" letterSpacing="1">
-      <text x="70"  y="112" textAnchor="start">ROBOTS</text>
-      <text x="70"  y="312" textAnchor="start">TREASURY</text>
-      <text x="70"  y="507" textAnchor="start">OTC DESK</text>
-      <text x="434" y="20"  textAnchor="end">MERCHANT</text>
-      <text x="814" y="190" textAnchor="end">AI AGENTS</text>
-      <text x="814" y="502" textAnchor="end">NEOBANK</text>
-      <text x="714" y="618" textAnchor="end">SETTLEMENTS</text>
+// Offset the contours through the waist so the two lobes fold over each other.
+function FoldedRibbon() {
+  return (
+    <g transform="translate(450 325)" fill="none">
+      {Array.from({ length: 59 }, (_, i) => {
+        const t = (i - 29) / 29;
+        const w = 125 + 27 * t;
+        const h = 151 + 28 * t;
+        const z = t * 45;
+        return (
+          <g key={i} transform={`rotate(${t * 28})`}>
+            <path className="network-fold" style={{ animationDelay: `${-i * 0.16}s, ${-i * 0.16 - 3.2}s` }}
+              stroke="currentColor" strokeWidth="1.65" opacity=".54"
+              d={`M0 ${-h} C${w} ${-h} ${w} -62 ${z} 0
+                S${-w} ${h} 0 ${h} C${w} ${h} ${w} 62 ${-z} 0
+                S${-w} ${-h} 0 ${-h}Z`} />
+          </g>
+        );
+      })}
     </g>
+  );
+}
 
-    {/* Dollar amounts — plaintext on left paths */}
-    <g fontFamily="'JetBrains Mono', monospace" fontSize="10.5" fill="#141210">
-      <text x="235" y="113">$1,284.50</text>
-      <text x="272" y="313">$45,000</text>
-      <text x="235" y="509">$128,750</text>
-    </g>
-
-    {/* Dollar amounts — masked on right paths */}
-    <g fontFamily="'JetBrains Mono', monospace" fontSize="10.5" fill="#8892A4">
-      <text x="562" y="190">$••,•••</text>
-      <text x="548" y="502">$•••,•••</text>
-    </g>
-
-    {/* Fairblock label */}
-    <text
-      x="450" y="360"
-      textAnchor="middle"
-      fontFamily="'JetBrains Mono', monospace"
-      fontSize="12"
-      fill="#141210"
-      letterSpacing="1.4"
-    >
-      Fairblock
-    </text>
-  </svg>
-);
-
-export default HeroNetworkAnimation;
+export default function HeroNetworkAnimation() {
+  return (
+    <svg viewBox="0 0 900 650" className="network-diagram w-full h-auto block" role="img"
+      aria-label="Fairblock protects sensitive information, from a stablecoin transfer to the contents of an AI prompt.">
+      {examples.map(example => <Stream key={example.label} {...example} />)}
+      <FoldedRibbon />
+    </svg>
+  );
+}
