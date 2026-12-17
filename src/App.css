@@ -164,14 +164,24 @@
 .network-code { font: 28px Menlo, Consolas, monospace; fill: #305a77; }
 .network-packet { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .network-fold { animation: network-fold 18s ease-in-out infinite; }
+  /* Offset the stretch from the turn so the contours keep moving at each reversal. */
+  .network-fold {
+    animation-name: network-turn, network-stretch;
+    animation-duration: 18s;
+    animation-timing-function: cubic-bezier(.37, 0, .63, 1);
+    animation-iteration-count: infinite;
+  }
   .network-packet { animation: network-transfer 10s linear infinite; }
   .network-code { animation: network-mask 10s ease-in-out infinite; }
 }
 
-@keyframes network-fold {
-  0%, 100% { transform: rotate(-18deg) scaleX(.84); }
-  50% { transform: rotate(18deg) scaleX(1.07); }
+@keyframes network-turn {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+@keyframes network-stretch {
+  0%, 100% { scale: .85 1.035; }
+  50% { scale: 1.07 .975; }
 }
 @keyframes network-transfer {
   0% { stroke-dashoffset: 14px; opacity: 0; }

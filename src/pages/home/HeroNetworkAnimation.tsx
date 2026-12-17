@@ -50,12 +50,15 @@ function FoldedRibbon() {
     <g transform="translate(450 325)" fill="none">
       <defs>
         <linearGradient id="ribbon-ink" x1="0" y1="0" x2=".9" y2="1">
-          <stop stopColor="#9278bc" />
-          <stop offset=".26" stopColor="#4c8dc7" />
-          <stop offset=".44" stopColor="#58c8cc" />
-          <stop offset=".56" stopColor="#5b71bc" />
-          <stop offset=".78" stopColor="#75bbdf" />
-          <stop offset="1" stopColor="#8c7cba" />
+          <stop stopColor="#b767ce" />
+          <stop offset=".15" stopColor="#8262db" />
+          <stop offset=".30" stopColor="#388dea" />
+          <stop offset=".43" stopColor="#28c9bb" />
+          <stop offset=".54" stopColor="#5969cf" />
+          <stop offset=".65" stopColor="#8a66d7" />
+          <stop offset=".80" stopColor="#30bdde" />
+          <stop offset=".92" stopColor="#577bd8" />
+          <stop offset="1" stopColor="#ac6ecb" />
         </linearGradient>
       </defs>
       {Array.from({ length: 59 }, (_, i) => {
@@ -65,8 +68,8 @@ function FoldedRibbon() {
         const z = t * 45;
         return (
           <g key={i} transform={`rotate(${t * 28})`}>
-            <path className="network-fold" style={{ animationDelay: `${-i * 0.16}s` }}
-              stroke="url(#ribbon-ink)" strokeWidth="1.5" opacity=".52"
+            <path className="network-fold" style={{ animationDelay: `${-i * 0.16}s, ${-i * 0.16 - 3.2}s` }}
+              stroke="url(#ribbon-ink)" strokeWidth="1.65" opacity=".54"
               d={`M0 ${-h} C${w} ${-h} ${w} -62 ${z} 0
                 S${-w} ${h} 0 ${h} C${w} ${h} ${w} 62 ${-z} 0
                 S${-w} ${-h} 0 ${-h}Z`} />
